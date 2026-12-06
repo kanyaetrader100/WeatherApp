@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="title">
+        <h1>Weather Data</h1>
+    </header>
+
+    <main class="layout">
+
+        <section class="search_bar">
+            <label for="cityName">Filter by City</label>
+            <input type="text" id="cityName" required>
+            <button onclick="GetData()">Search</button>
+        </section>
+
+        <section class="display_data">
+            <div class="temp_card">
+                <div id="temperature">--</div>
+                <button id="convertBtn" onclick="ConvertTemp()">Convert to °F</button>
+            </div>
+
+            <div class="location_card">
+                <div id="city">City</div>
+                <div id="country">Country</div>
+                <div id="coords">Lat / Lon</div>
+                <div id="time">Time</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
