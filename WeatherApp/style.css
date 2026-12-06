@@ -1,0 +1,266 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --background-color: #0B132B;
+    --cards: #1C2542;
+    --Primary: #3A86FF;
+    --Accent: #4CC9F0;
+    --Main_Text: #FFFFFF;
+    --Secondary_Text: #A9B8D0;
+
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(255, 255, 255, 0.14);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: verdana, sans-serif;
+    color: var(--Main_Text);
+
+    background:
+        radial-gradient(circle at 15% 20%, var(--Primary) 0, transparent 40%),
+        radial-gradient(circle at 85% 30%, var(--Accent) 0, transparent 35%),
+        radial-gradient(circle at 50% 90%, #7B2CBF 0, transparent 40%),
+        var(--background-color);
+    background-attachment: fixed;
+}
+
+/* ---------- Header ---------- */
+.title {
+    padding: 28px 20px;
+    text-align: center;
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.title h1 {
+    margin: 0;
+    font-size: 1.4em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Shared pieces ---------- */
+.layout {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+.search_bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.search_bar label {
+    font-size: 0.8em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--Secondary_Text);
+}
+
+.search_bar input {
+    width: 100%;
+    padding: 14px 18px;
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    outline: none;
+    color: var(--Main_Text);
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search_bar input:focus {
+    border-color: var(--Accent);
+    box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.25);
+}
+
+.search_bar button,
+.temp_card button {
+    padding: 8px 22px;
+
+    background: rgba(58, 134, 255, 0.45);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--Main_Text);
+    font-size: 0.75em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.search_bar button:hover,
+.temp_card button:hover {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--background-color);
+}
+
+.search_bar button:active,
+.temp_card button:active {
+    transform: scale(0.97);
+}
+
+.temp_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+#temperature {
+    font-size: 2.6em;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.location_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+#city {
+    font-size: 1.5em;
+}
+
+#country {
+    font-size: 1.1em;
+}
+
+#coords,
+#time {
+    font-size: 0.95em;
+    color: var(--Secondary_Text);
+}
+
+/* =========================================================
+   LAYOUT 2 - mobiles and tablets (below 1024px)
+   Search on top, then ONE glass card holding everything
+   ========================================================= */
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.search_bar {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.display_data {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* tablets get a little more room */
+@media (min-width: 600px) and (max-width: 1023px) {
+    .search_bar,
+    .display_data {
+        max-width: 560px;
+    }
+
+    .display_data {
+        padding: 40px 30px;
+    }
+
+    #temperature {
+        font-size: 3em;
+    }
+}
+
+/* =========================================================
+   LAYOUT 1 - desktops and laptops (1024px and up)
+   Search column | temperature card | location card
+   ========================================================= */
+@media (min-width: 1024px) {
+    .title {
+        padding: 28px 60px;
+        text-align: left;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 30px;
+        align-items: start;
+        padding-top: 30px;
+    }
+
+    .search_bar {
+        max-width: none;
+        margin: 0;
+        padding-top: 10px;
+    }
+
+    /* children join the main grid, so the panel itself disappears */
+    .display_data {
+        display: contents;
+    }
+
+    .temp_card,
+    .location_card {
+        min-height: 300px;
+        padding: 30px 20px;
+
+        background: var(--glass-bg-strong);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        border: 1px solid var(--glass-border);
+        border-radius: 28px;
+        box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .temp_card {
+        justify-content: space-between;
+    }
+
+    #temperature {
+        margin-top: auto;
+        font-size: 3em;
+    }
+
+    .temp_card button {
+        margin-top: auto;
+    }
+}
